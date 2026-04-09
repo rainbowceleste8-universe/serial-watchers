@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des films{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Liste des films</h1>
+    
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Année</th>
+                <th>Genre</th>
+                <th>Réalisateur</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+                <tr>
+                    <td>
+                        <a href="{{ path('app_movie_show', {id: movie.id}) }}">
+                            {{ movie.title }}
+                        </a>
+                    </td>
+                    <td>{{ movie.releaseYear }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>
+                        <a href="{{ path('app_director_show', {id: movie.director.id}) }}">
+                            {{ movie.director.firstName }} {{ movie.director.lastName }}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <a href="{{ path('app_directors') }}" class="btn btn-primary mt-3">Voir les réalisateurs</a>
+</div>
+<a href="{{ path('app_movie_new') }}" class="btn btn-success mt-3">Ajouter un film</a>
+{% endblock %}

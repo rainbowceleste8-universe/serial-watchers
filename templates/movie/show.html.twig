@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>{{ movie.title }}</h1>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <p><strong>Année :</strong> {{ movie.releaseYear }}</p>
+            <p><strong>Genre :</strong> {{ movie.genre }}</p>
+            <p><strong>Réalisateur :</strong> 
+                <a href="{{ path('app_director_show', {id: movie.director.id}) }}">
+                    {{ movie.director.firstName }} {{ movie.director.lastName }}
+                </a>
+            </p>
+            <p><strong>Synopsis :</strong></p>
+            <p>{{ movie.synopsis }}</p>
+        </div>
+    </div>
+    
+    <a href="{{ path('app_movies') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des réalisateurs{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Liste des réalisateurs</h1>
+    
+    <ul class="list-group mt-4">
+        {% for director in directors %}
+            <li class="list-group-item">
+                <a href="{{ path('app_director_show', {id: director.id}) }}">
+                    {{ director.firstName }} {{ director.lastName }}
+                </a>
+                <span class="badge bg-secondary">{{ director.nationality }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{{ path('app_movies') }}" class="btn btn-primary mt-3">Voir les films</a>
+</div>
+<a href="{{ path('app_director_new') }}" class="btn btn-success mt-3">Ajouter un réalisateur</a>
+{% endblock %}

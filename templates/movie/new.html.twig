@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un film{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Ajouter un film</h1>
+    
+    {{ form_start(form) }}
+        <div class="mb-3">
+            {{ form_label(form.title, 'Titre') }}
+            {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.title) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form_label(form.synopsis, 'Synopsis') }}
+            {{ form_widget(form.synopsis, {'attr': {'class': 'form-control', 'rows': 5}}) }}
+            {{ form_errors(form.synopsis) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form_label(form.releaseYear, 'Année de sortie') }}
+            {{ form_widget(form.releaseYear, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.releaseYear) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form_label(form.genre, 'Genre') }}
+            {{ form_widget(form.genre, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.genre) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form_label(form.director, 'Réalisateur') }}
+            {{ form_widget(form.director, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.director) }}
+        </div>
+        
+        <button type="submit" class="btn btn-success">Ajouter</button>
+        <a href="{{ path('app_movies') }}" class="btn btn-secondary">Annuler</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
