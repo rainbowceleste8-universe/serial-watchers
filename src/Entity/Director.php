@@ -2,37 +2,58 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\ApiFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use App\Repository\DirectorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: DirectorRepository::class)]
+#[ApiResource(
+    operations: [
+        new GetCollection(), // GET /api/directors
+        new Get(),           // GET /api/directors/{id}
+    ],
+    normalizationContext: ['groups' => ['director:read']],
+    denormalizationContext: ['groups' => ['director:write']]
+)]
+#[ApiFilter(SearchFilter::class, properties: ['nationality' => 'partial'])]
 class Director
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['director:read', 'movie:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
+    #[Groups(['director:read', 'director:write', 'movie:read'])]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 100)]
+    #[Groups(['director:read', 'director:write', 'movie:read'])]
     private ?string $lastName = null;
 
     #[ORM\Column(length: 100)]
     #[Assert\NotBlank]
+    #[Groups(['director:read', 'director:write'])]
     private ?string $nationality = null;
+
     /**
      * @var Collection<int, Movie>
      */
     #[ORM\OneToMany(targetEntity: Movie::class, mappedBy: 'director')]
+    #[Groups(['director:read'])]
     private Collection $movies;
 
     public function __construct()
@@ -102,7 +123,6 @@ class Director
     public function removeMovie(Movie $movie): static
     {
         if ($this->movies->removeElement($movie)) {
-            // set the owning side to null (unless already changed)
             if ($movie->getDirector() === $this) {
                 $movie->setDirector(null);
             }
